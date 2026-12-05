@@ -1,0 +1,9 @@
+[package]
+name = "casfs_core"
+version = "0.1.1"
+edition = "2021"
+license = "Apache-2.0"
+description = "Immutable local SHA-256 object store for CASFS workspaces"
+
+[features]
+portable-sha256 = []

@@ -1,0 +1,73 @@
+{
+  "schema": "casfs.logical-tree-report-expectations.v1",
+  "producer_contract_sha256": "ce7369bb8d873363bd073e6a1c433c676fd348999118c2403bbf40fe5cc7065e",
+  "kind": "Frozen semantic cases; these expectations alone are not mounted observations.",
+  "wire": {
+    "phases": ["direct", "metadata"],
+    "readiness": ["kernel_visible_ns", "ready_ns", "mount_id", "status_at_ready"],
+    "operations": {
+      "direct": ["read"],
+      "metadata": ["root_readdir", "shard_readdir", "regular_stat", "read"]
+    },
+    "completed_operation": ["elapsed_ns", "cache_objects", "cache_bytes", "origin_gets", "fetched_bytes", "status"],
+    "read_additional": ["open_ns", "demand_to_first_byte_ns", "verified_bytes"],
+    "status_encoding": "Retained CLI JSON strings at readiness and after each operation."
+  },
+  "cases": [
+    {
+      "case": "Cross the first directory-shard boundary",
+      "input": {
+        "files": 257,
+        "unique": 3,
+        "payload_bytes": 4096
+      },
+      "expect": {
+        "regular_files": 257,
+        "directories": 2,
+        "manifest_entries": 259,
+        "logical_file_bytes": 1052672,
+        "unique_payload_objects": 3,
+        "materialized_origin_payload_bytes": 12288
+      },
+      "check": "Compare all six exact fixture counts. Treat named allocation as a separate observation."
+    },
+    {
+      "case": "First file count beyond the existing V1 entry limit",
+      "input": {
+        "files": 130562,
+        "unique": 1,
+        "payload_bytes": 1
+      },
+      "expect": {
+        "directories": 511,
+        "required_manifest_entries": 131073,
+        "report_success": false
+      },
+      "check": "Reject before construction. The entry limit includes shard directories."
+    },
+    {
+      "case": "Two independently cold phases",
+      "check": "Direct and metadata phases each start from a fresh metadata-only cache. At responsive readiness, identify the same mount and generation as the kernel observation. Bind zero origin transfers to a present before-demand status and a payload-free cache inventory."
+    },
+    {
+      "case": "Readiness versus first visibility",
+      "check": "Durations start at the monotonic sample immediately before daemon spawn. First kernel visibility precedes or coincides with successful responsive status. Compare a 50 ms mount target only to responsive readiness on the reported hardware and fixture. Missing readiness cannot be replaced by kernel visibility."
+    },
+    {
+      "case": "Directory and stat probes",
+      "check": "Preserve root readdir, shard readdir, regular stat and verified read in that order in the metadata phase. Inspect cache and hydration status after each operation to identify the first measured transition. A lookup or stat may hydrate; do not assume all pre-read operations leave the cache empty."
+    },
+    {
+      "case": "Cold read",
+      "check": "Demand-to-first-byte includes open. Bind final payload length and digest to the selected origin object. The direct phase has no prior metadata probes capable of hydrating that path."
+    },
+    {
+      "case": "Null, omitted or contradictory evidence",
+      "check": "Missing time, measure, status or read verification cannot count as zero or establish success. End-before-start, changed mount ID or generation, failed cleanup, and lost readiness cannot qualify the affected result."
+    },
+    {
+      "case": "Scope",
+      "check": "Describe local, generated logical files, shared content, observed mount and eager V1 metadata. Keep materialized origin bytes, encoded metadata bytes and physical allocation distinct. No extrapolation to two million entries, 10 GB physical, network, EPYC, paging or Stage-B."
+    }
+  ]
+}

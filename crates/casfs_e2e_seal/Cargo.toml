@@ -1,0 +1,11 @@
+[package]
+name = "casfs_e2e_seal"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[dependencies]
+casfs_epoch_gc = { path = "../casfs_epoch_gc" }
+casfs_prolly = { path = "../casfs_prolly" }
+casfs_rs_healer = { path = "../casfs_rs_healer" }
+tempfile = "=3.27.0"

@@ -1,0 +1,36 @@
+[package]
+name = "casfs_cow"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+readme = "README.md"
+description = "Content-addressed copy-on-write workspaces with durable snapshots, Merkle synchronization, and verified recovery"
+
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+default-members = [".", "crates/*"]
+exclude = ["crates/casfs_fuse/examples/gauntlet_workload"]
+
+[profile.dev]
+opt-level = 2
+
+[profile.test]
+opt-level = 2
+
+[dependencies]
+casfs_b2_stream = { path = "crates/casfs_b2_stream" }
+casfs_cli = { path = "crates/casfs_cli" }
+casfs_core = { path = "crates/casfs_core" }
+casfs_delta_pack = { path = "crates/casfs_delta_pack" }
+casfs_e2e_seal = { path = "crates/casfs_e2e_seal" }
+casfs_epoch_gc = { path = "crates/casfs_epoch_gc" }
+casfs_fuse = { path = "crates/casfs_fuse" }
+casfs_merkle_sync = { path = "crates/casfs_merkle_sync" }
+casfs_overlay_view = { path = "crates/casfs_overlay_view" }
+casfs_prolly = { path = "crates/casfs_prolly" }
+casfs_rs_healer = { path = "crates/casfs_rs_healer" }
+casfs_vfs_dcache = { path = "crates/casfs_vfs_dcache" }
+
+[dev-dependencies]
+tempfile = "=3.27.0"

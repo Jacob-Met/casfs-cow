@@ -1,0 +1,10 @@
+[package]
+name = "casfs_cli"
+version = "0.1.1"
+edition = "2021"
+license = "Apache-2.0"
+description = "Offline loose-object inspection and recovery for CASFS"
+
+[dependencies]
+casfs_epoch_gc = { path = "../casfs_epoch_gc" }
+casfs_core = { path = "../casfs_core" }

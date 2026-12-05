@@ -1,0 +1,6 @@
+Public headers from Ubuntu noble amd64 libfuse3-dev 3.14.0-5build1.
+Retrieved without host installation on build job job-e633d86551d4.
+Upstream: https://github.com/libfuse/libfuse/releases/tag/fuse-3.14.0
+The package copyright notice and license texts accompany the headers.
+The adapter dynamically loads the libfuse3.so.3 system runtime.
+Low-level header SHA-256 665dded1d4e325c87ee16db6b059b37859cdf8bcb5a78aebb8ac377518390f3b (job-cfb14a8cccdc).

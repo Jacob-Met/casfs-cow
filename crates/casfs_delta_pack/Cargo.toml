@@ -1,0 +1,9 @@
+[package]
+name = "casfs_delta_pack"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[dependencies]
+casfs_prolly = { path = "../casfs_prolly" }
+zstd = { version = "=0.13.5", default-features = false }

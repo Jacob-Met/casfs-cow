@@ -1,0 +1,9 @@
+[package]
+name = "casfs_overlay_view"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[dependencies]
+casfs_core = { path = "../casfs_core" }
+casfs_prolly = { path = "../casfs_prolly" }

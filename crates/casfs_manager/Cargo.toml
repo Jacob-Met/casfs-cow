@@ -1,0 +1,15 @@
+[package]
+name = "casfs_manager"
+version = "0.1.1"
+edition = "2021"
+license = "Apache-2.0"
+
+[[bin]]
+name = "casfs"
+path = "src/main.rs"
+
+[dependencies]
+casfs_cow = { path = "../.." }
+casfs_core = { path = "../casfs_core" }
+casfs_cli = { path = "../casfs_cli" }
+casfs_fuse = { path = "../casfs_fuse" }

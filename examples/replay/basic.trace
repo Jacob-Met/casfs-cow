@@ -1,0 +1,22 @@
+# Linux trace: paths and payloads are lowercase hex bytes.
+ok mkdir 64 0755
+ok create 642f61 0640
+ok open 642f61 10
+ok write 10 0 68656c6c6f
+ok link 642f61 642f62
+ok create 642f63 0600
+ok open 642f63 11
+ok write 11 0 6f6c64
+ok rename 642f61 642f63
+ok read 11 0 3
+ok chmod 642f63 0600
+ok unlink 642f62
+ok unlink 642f63
+ok ftruncate 10 9
+ok read 10 0 9
+errno:2 open 642f61 12
+errno:17 mkdir 64 0755
+ok close 10
+ok close 11
+ok symlink 64616e676c696e67 642f6c
+ok checkpoint

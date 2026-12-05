@@ -1,0 +1,10 @@
+[package]
+name="casfs_b2_stream"
+version="0.1.0"
+edition="2021"
+license="Apache-2.0"
+
+[dependencies]
+casfs_core={path="../casfs_core"}
+sha2="=0.10.9"
+ureq={version="=3.5.0",default-features=false,features=["native-tls-no-default"]}

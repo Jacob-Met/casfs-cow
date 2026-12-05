@@ -1,0 +1,10 @@
+[package]
+name = "casfs_fuse"
+version = "0.1.1"
+edition = "2021"
+license = "Apache-2.0"
+description = "Linux libfuse3 adapter for ephemeral CASFS workspaces"
+
+[dependencies]
+casfs_cli = { path = "../casfs_cli" }
+casfs_core = { path = "../casfs_core" }
