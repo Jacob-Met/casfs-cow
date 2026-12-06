@@ -217,8 +217,8 @@ local-origin FUSE mounts in a private Linux mount namespace. It requires a worki
 real tmpfs at `/dev/shm`:
 
 ```sh
-cargo build --offline --locked --release -p casfs_manager
-cargo build --offline --locked --release -p casfs_cli --example logical_tree_bench
+cargo build --locked --release -p casfs_manager
+cargo build --locked --release -p casfs_cli --example logical_tree_bench
 target/release/examples/logical_tree_bench "$PWD/target/release/casfs" \
   --revision "$(git rev-parse HEAD)" \
   --files 40960 --unique 8 --payload-bytes 262144

@@ -149,7 +149,7 @@ The ready record includes the actual kernel mount identity, encoded-root
 receipt, elapsed time and configured resource limits. It is emitted only after
 the owned mount is observed read-only. The stopped record follows session exit
 and verification that that mount identity is gone. Neither record certifies a
-general mount-latency target or physical EPYC qualification.
+general mount-latency target or bare-metal host isolation.
 
 ## Durable references and garbage collection
 

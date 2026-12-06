@@ -5,6 +5,10 @@ edition = "2021"
 license = "Apache-2.0"
 readme = "README.md"
 description = "Content-addressed copy-on-write workspaces with durable snapshots, Merkle synchronization, and verified recovery"
+repository = "https://github.com/Jacob-Met/casfs-cow"
+homepage = "https://hamon.works"
+keywords = ["filesystem", "cas", "copy-on-write", "fuse", "merkle"]
+categories = ["filesystem", "caching", "data-structures"]
 
 [workspace]
 resolver = "2"

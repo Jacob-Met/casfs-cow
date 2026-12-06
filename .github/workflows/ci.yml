@@ -10,7 +10,7 @@ env:
 
 jobs:
   test:
-    name: Rust (Linux)
+    name: Rust + FUSE3 (Linux)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,4 +19,9 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Run workspace tests & examples
-        run: cargo test --workspace --locked --all-targets
+        run: |
+          cargo test --workspace --locked --all-targets
+          cargo run --locked --example quickstart
+          cargo run --locked --example throughput
+      - name: Build root crate Rustdoc
+        run: cargo doc --no-deps --locked -p casfs_cow

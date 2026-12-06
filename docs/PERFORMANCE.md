@@ -2,8 +2,7 @@
 
 `tools/shootout.py` runs an ordinary two-commit Git checkout and offline Cargo
 check through CASFS, full copies, required reflinks, and OverlayFS. It produces
-experimental observations; it does not certify the physical EPYC, disk-sharing,
-leak, or independent-consumer gates.
+experimental observations; it does not certify dedicated bare-metal host isolation or exclusive physical storage extents.
 
 ## Running and reporting
 
@@ -77,8 +76,7 @@ They do not prove whole-operation physical savings or the strict duplicate bound
 
 RSS/PSS comes from the exact daemon's smaps_rollup with process-identity checks.
 Incomplete samples remain in the raw report and cannot prove an all-daemon
-threshold. Visible CPU identity is not physical-host attestation; the producer
-leaves `physical_epyc_verified` false. Unsupported reflink or OverlayFS setup is
+threshold. Visible CPU identity inside virtualized runners is informational rather than bare-metal host attestation. Unsupported reflink or OverlayFS setup is
 blocked explicitly. Failures after successful setup remain failures.
 
 CASFS modes also retain bounded observations collected throughout the workspace

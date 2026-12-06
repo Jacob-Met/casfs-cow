@@ -1,15 +1,19 @@
 # CASFS copy-on-write workspaces
 
+[![CI](https://github.com/Jacob-Met/casfs-cow/actions/workflows/ci.yml/badge.svg)](https://github.com/Jacob-Met/casfs-cow/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
+[![Rust: 2021](https://img.shields.io/badge/Rust-2021_Edition-orange.svg)](./Cargo.toml)
+
 CASFS gives a Unix workspace an immutable, content-addressed history. Write files through the Rust API, pin a snapshot while later writes continue, and reopen the last committed namespace after the writer exits.
 
 ## Try the Rust API
 
-From the repository root on Linux, with a Rust toolchain, C compiler, OpenSSL development files, and the locked dependencies in Cargo's cache, run:
+From the repository root on Linux, with a Rust toolchain, C compiler, and OpenSSL development files (`pkg-config`, `libssl-dev`, `libfuse3-dev`), run:
 
 ```sh
-cargo run --locked --offline --example quickstart
-cargo run --locked --offline --example throughput
-cargo test --locked --offline -p casfs_cow --test oss_public_api
+cargo run --locked --example quickstart
+cargo run --locked --example throughput
+cargo test --locked -p casfs_cow --test oss_public_api
 ```
 
 Both examples create private temporary stores and clean them up on exit. The quickstart prints the two manifest IDs and checks the old and reopened contents. Neither example requires mounting a kernel filesystem.
@@ -41,10 +45,10 @@ The example writes 16 distinct 64 KiB files as 16 namespace commits, opens one s
 | Write and publish | 140.47 |
 | Snapshot read and byte comparison | 754.22 |
 
-Run `cargo build --locked --offline --example throughput` once, then run the following command. Compilation, input generation and snapshot creation are outside the timed phases. Results depend on the temporary filesystem and host load.
+Run `cargo build --locked --example throughput` once, then run the following command. Compilation, input generation and snapshot creation are outside the timed phases. Results depend on the temporary filesystem and host load.
 
 ```sh
-for run in 1 2 3 4 5; do cargo run --quiet --locked --offline --example throughput; done
+for run in 1 2 3 4 5; do cargo run --quiet --locked --example throughput; done
 ```
 
 ## Command-line workspaces
@@ -416,7 +420,7 @@ polling overhead contribute to observed completion times, and physical samples
 do not bound an unsampled peak. Memory covers owned daemons and sampled active
 workload leaders, excluding their descendants. Independent field peaks are not
 a simultaneous memory total. The report does not certify exclusive physical
-extents, the less-than-one-percent duplication target, or a physical EPYC host.
+extents, or dedicated bare-metal host isolation.
 Functional success and measurement completeness remain separate fields.
 
 For a shared, initially empty directory-origin cache, add

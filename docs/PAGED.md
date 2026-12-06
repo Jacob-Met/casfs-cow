@@ -205,7 +205,7 @@ Process start-time fences and raw procfs records bound the two memory samples to
 each daemon. Reported `VmHWM` equaled RSS at each listed observation and covers
 that daemon through the sample. Sampling stopped before cleanup. These endpoint
 observations establish no general memory ceiling, arbitrary-content startup
-threshold, 200-client throughput or EPYC qualification.
+threshold, or dedicated bare-metal host qualification.
 
 Both workspace digest configurations passed at source `40d39d7848a3a84466594cb71fddf3cc2fefa0be`.
 Its 513- and 131,200-entry native runs passed. The first bounded native contract
@@ -224,7 +224,7 @@ the read-only native observations; no independent Stage B verdict is implied.
 Build and run the ordinary filesystem consumer on an isolated build worker:
 
 ```sh
-cargo build --offline --locked --release -p casfs_cli --example paged_stream
+cargo build --locked --release -p casfs_cli --example paged_stream
 target/release/examples/paged_stream --entries 513 --batch 37 --native-reference
 target/release/examples/paged_stream --entries 131200 --batch 128
 target/release/examples/paged_stream --entries 2000000 --batch 128

@@ -1,6 +1,6 @@
 # Simultaneous mounted Git and Cargo workloads
 
-Build the CLI with `cargo build --offline --locked --bin casfs`, then run:
+Build the CLI with `cargo build --locked --bin casfs`, then run:
 
 ```sh
 python3 crates/casfs_manager/tests/hundred_mounts.py target/debug/casfs

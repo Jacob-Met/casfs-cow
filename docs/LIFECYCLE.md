@@ -1,6 +1,6 @@
 # Installed CLI and session lifecycle
 
-Install with `cargo install --offline --locked --path crates/casfs_manager --root "$HOME/.local"`.
+Install with `cargo install --locked --path crates/casfs_manager --root "$HOME/.local"`.
 The executable is `$HOME/.local/bin/casfs`. Linux, a C compiler, OpenSSL libcrypto,
 libfuse3, access to `/dev/fuse`, and `fusermount3` are required. Installation does
 not configure privileges or change system services.
